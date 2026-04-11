@@ -52,7 +52,7 @@ public class Day17 {
             ventPointer = (ventPointer + 1) % vent.size();
         }
         yMax = Math.max(yMax, rock.yMax());
-        rock.draw(cavern);
+        rock.settle(cavern);
         if (yMax > 28) {
             cache.add(getProfile(i));
         }
@@ -75,7 +75,7 @@ public class Day17 {
                     int period = end.rockNum() - start.rockNum();
                     long target = 1_000_000_000_000L - start.rockNum();
                     long cycles = target / period;
-                    int off = (int)(target - (cycles * period));
+                    int off = (int)(target - cycles * period);
                     CavernProfile p1 = cache.get(start.rockNum() - cacheOffset + off);
                     CavernProfile p2 = cache.get(start.rockNum() - cacheOffset + off + period);
                     return (p2.yMax() - p1.yMax()) * cycles + p1.yMax();

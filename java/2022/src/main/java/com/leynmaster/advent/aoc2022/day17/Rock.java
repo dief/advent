@@ -9,14 +9,6 @@ import java.util.List;
 class Rock {
     private List<Coordinate> coordinates = new ArrayList<>();
 
-    int yMax() {
-        int max = 0;
-        for (Coordinate c : coordinates) {
-            max = Math.max(max, c.y());
-        }
-        return max;
-    }
-
     boolean move(Direction direction, char[][] grid) {
         List<Coordinate> allMoved = new ArrayList<>();
         for (Coordinate c : coordinates) {
@@ -30,7 +22,15 @@ class Rock {
         return true;
     }
 
-    void draw(char[][] grid) {
+    int yMax() {
+        int max = 0;
+        for (Coordinate c : coordinates) {
+            max = Math.max(max, c.y());
+        }
+        return max;
+    }
+
+    void settle(char[][] grid) {
         for (Coordinate coordinate : coordinates) {
             grid[coordinate.y()][coordinate.x()] = '#';
         }
