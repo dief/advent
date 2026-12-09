@@ -1,22 +1,29 @@
 package com.leynmaster.advent.utils.input;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class NumberUtils {
+    private static final Pattern NUMBER = Pattern.compile("-?\\d+");
+
     public static int[] parseInts(String input) {
-        String[] numStrings = input.trim().split("(\\s|[^-\\d])+");
-        int[] numbers = new int[numStrings.length];
-        for (int i = 0; i < numStrings.length; i++) {
-            numbers[i] = Integer.parseInt(numStrings[i]);
+        Matcher matcher = NUMBER.matcher(input);
+        List<Integer> list = new ArrayList<>();
+        while (matcher.find()) {
+            list.add(Integer.parseInt(matcher.group()));
         }
-        return numbers;
+        return list.stream().mapToInt(Integer::intValue).toArray();
     }
 
     public static long[] parseLongs(String input) {
-        String[] numStrings = input.trim().split("(\\s|[^-\\d])+");
-        long[] numbers = new long[numStrings.length];
-        for (int i = 0; i < numStrings.length; i++) {
-            numbers[i] = Long.parseLong(numStrings[i]);
+        Matcher matcher = NUMBER.matcher(input);
+        List<Long> list = new ArrayList<>();
+        while (matcher.find()) {
+            list.add(Long.parseLong(matcher.group()));
         }
-        return numbers;
+        return list.stream().mapToLong(Long::longValue).toArray();
     }
 
     private NumberUtils() { }

@@ -19,7 +19,7 @@ final class Blueprint {
         this.obsidianClay = obsidianClay;
         this.geodeOre = geodeOre;
         this.geodeObsidian = geodeObsidian;
-        this.maxOre = max(oreCost, clayCost, obsidianOre(), geodeOre());
+        this.maxOre = max(oreCost, clayCost, obsidianOre, geodeOre);
     }
 
     public int number() {
